@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date & Time Work Has Been Completed</title>
+</head>
+
+<body style="
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#5f9cff,#4361ee,#3a0ca3);
+    font-family:Arial, Helvetica, sans-serif;
+    animation: fadeIn 1.2s ease-out;
+">
+
+    <div style="
+        background:white;
+        padding:35px;
+        width:360px;
+        border-radius:18px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        display:flex;
+        flex-direction:column;
+        gap:18px;
+        animation: slideUp 0.9s ease-out;
+    ">
+        
+        <h2 style="text-align:center; color:#333; font-size:23px; margin:0;">User Details Form</h2>
+
+        <input id="name" placeholder="Enter your name"
+            style="
+                padding:12px;
+                border-radius:12px;
+                border:1px solid #ccc;
+                font-size:15px;
+                outline:none;
+                transition:0.3s;
+            "
+            onfocus="this.style.borderColor='#4a8cff'; this.style.boxShadow='0 0 10px #a3c7ff';"
+            onblur="this.style.borderColor='#ccc'; this.style.boxShadow='none';"
+        >
+
+        <input id="email" placeholder="Enter your email"
+            style="
+                padding:12px;
+                border-radius:12px;
+                border:1px solid #ccc;
+                font-size:15px;
+                outline:none;
+                transition:0.3s;
+            "
+            onfocus="this.style.borderColor='#4a8cff'; this.style.boxShadow='0 0 10px #a3c7ff';"
+            onblur="this.style.borderColor='#ccc'; this.style.boxShadow='none';"
+        >
+
+        <input id="age" type="number" placeholder="Enter your age"
+            style="
+                padding:12px;
+                border-radius:12px;
+                border:1px solid #ccc;
+                font-size:15px;
+                outline:none;
+                transition:0.3s;
+            "
+            onfocus="this.style.borderColor='#4a8cff'; this.style.boxShadow='0 0 10px #a3c7ff';"
+            onblur="this.style.borderColor='#ccc'; this.style.boxShadow='none';"
+        >
+
+        <input id="city" placeholder="Enter your city"
+            style="
+                padding:12px;
+                border-radius:12px;
+                border:1px solid #ccc;
+                font-size:15px;
+                outline:none;
+                transition:0.3s;
+            "
+            onfocus="this.style.borderColor='#4a8cff'; this.style.boxShadow='0 0 10px #a3c7ff';"
+            onblur="this.style.borderColor='#ccc'; this.style.boxShadow='none';"
+        >
+
+        <button onclick="submitform()"
+            style="
+                padding:12px;
+                border:none;
+                border-radius:12px;
+                background:#3a86ff;
+                color:white;
+                font-size:16px;
+                cursor:pointer;
+                transition:0.3s;
+            "
+            onmouseover="this.style.background='#265cc4'; this.style.transform='scale(1.05)';"
+            onmouseout="this.style.background='#3a86ff'; this.style.transform='scale(1)';"
+        >
+            Submit
+        </button>
+
+        <div id="result" style="
+            margin-top:10px;
+            padding:12px;
+            font-size:15px;
+            color:#333;
+            text-align:center;
+            min-height:20px;
+            transition:0.3s;
+        "></div>
+
+    </div>
+
+<script>
+    let username = document.querySelector("#name");
+    let useremail = document.querySelector("#email");
+    let userage = document.querySelector("#age");
+    let usercity = document.querySelector("#city");
+
+    function submitform() {
+        const userdetails = {
+            name: username.value,
+            email: useremail.value,
+            age: userage.value,
+            city: usercity.value,
+        };
+
+        // Show result with animation
+        const resultDiv = document.querySelector("#result");
+        resultDiv.innerHTML = 
+            `<b>Submitted Successfully!</b><br>
+            Name: ${userdetails.name} <br>
+            Email: ${userdetails.email} <br>
+            Age: ${userdetails.age} <br>
+            City: ${userdetails.city}`;
+        resultDiv.style.opacity = "1";
+
+        // Clear fields
+        username.value = "";
+        useremail.value = "";
+        userage.value = "";
+        usercity.value = "";
+    }
+</script>
+
+</body>
+</html>
